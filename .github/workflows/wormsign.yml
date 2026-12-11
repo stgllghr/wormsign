@@ -104,7 +104,7 @@ jobs:
       # soak --require-config needs npm 11.10 or newer, which enforces min-release-age in .npmrc. Without
       # check-latest (default false) setup-node takes the runner's cached 24.x, which can be older and bundle npm
       # 11.9 or older (Node 24.14.1 is the first 24.x with npm 11.10 or newer).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           check-latest: true
@@ -172,7 +172,7 @@ jobs:
       - name: Upload diff SARIF to code scanning
         if: always() && steps.diff.outputs.sarif != '' && github.event.pull_request.head.repo.full_name == github.repository
         continue-on-error: ${{ github.event.repository.private }}
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: ${{ steps.diff.outputs.sarif }}
           category: wormsign-diff
@@ -180,7 +180,7 @@ jobs:
       - name: Upload soak SARIF to code scanning
         if: always() && steps.soak.outputs.sarif != '' && github.event.pull_request.head.repo.full_name == github.repository
         continue-on-error: ${{ github.event.repository.private }}
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: ${{ steps.soak.outputs.sarif }}
           category: wormsign-soak
@@ -188,7 +188,7 @@ jobs:
       - name: Upload scan SARIF to code scanning
         if: always() && steps.scan.outputs.sarif != '' && github.event.pull_request.head.repo.full_name == github.repository
         continue-on-error: ${{ github.event.repository.private }}
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: ${{ steps.scan.outputs.sarif }}
           category: wormsign-scan
@@ -246,7 +246,7 @@ jobs:
           path: gate
           persist-credentials: false
       # check-latest: see the pull-request job.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           check-latest: true
@@ -296,7 +296,7 @@ jobs:
       - name: Upload scan SARIF to code scanning
         if: always() && steps.scan.outputs.sarif != ''
         continue-on-error: ${{ github.event.repository.private }}
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: ${{ steps.scan.outputs.sarif }}
           category: wormsign-scan
@@ -304,7 +304,7 @@ jobs:
       - name: Upload soak SARIF to code scanning
         if: always() && steps.soak.outputs.sarif != ''
         continue-on-error: ${{ github.event.repository.private }}
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: ${{ steps.soak.outputs.sarif }}
           category: wormsign-soak
